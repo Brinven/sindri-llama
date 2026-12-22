@@ -1,0 +1,686 @@
+{
+  "$comment": "Sindri flag-overlay. This file controls RENDERING and advisory rules only — llama-server --help decides what flags exist. Edit freely; Sindri re-reads it on Reload Overlay (no rebuild). Keys under 'flags' may be any alias of a flag (-ngl or --n-gpu-layers both work). 'level': simple | tuned | raw controls the disclosure tier. 'maxFrom' binds a slider max to GGUF metadata: layersPlusOne | layers | trainedCtx. Rules: fire when 'if' matches and 'requires' is NOT satisfied (unset flags fall back to the build's default value).",
+  "version": 10,
+  "groups": [
+    "Model & Paths",
+    "GPU / Offload",
+    "Context & Batching",
+    "KV Cache",
+    "Sampling",
+    "Reasoning",
+    "Server",
+    "Speculative Decoding",
+    "Advanced"
+  ],
+  "flags": {
+    "--model": {
+      "group": "Model & Paths",
+      "level": "simple",
+      "widget": "path",
+      "label": "Model file",
+      "tooltip": "GGUF model to load (-m)."
+    },
+    "--mmproj": {
+      "group": "Model & Paths",
+      "level": "tuned",
+      "widget": "path",
+      "label": "Multimodal projector",
+      "mmprojSuggest": true,
+      "tooltip": "Vision/audio projector GGUF for multimodal models. Usually ships next to the model file — Sindri suggests siblings it finds there."
+    },
+    "--load-mode": {
+      "group": "Model & Paths",
+      "level": "tuned",
+      "widget": "dropdown",
+      "label": "Model load mode",
+      "tooltip": "How the weights reach memory (llama.cpp b10107+; the list comes from THIS build's --help and has grown: b10107 none/mmap/mlock/dio, b10152 adds mmap+mlock, b10405 adds auto and makes it the default). auto: mmap unless a device cannot. mmap: page the file in lazily — fast start, the OS may evict pages under memory pressure. none: read the whole file up front — slower load, steadier after. mlock: pin the weights in RAM (without mmap on b10152+). mmap+mlock: both. dio: DirectIO where available. Replaces --mmap / --no-mmap, --mlock and --direct-io.",
+      "danger": "The deprecated flags still work but do NOT combine: each one SETS the mode and the last one on the command line wins. Identical --mmap --mlock profiles landed on mmap 374 times and on mlock 123 times across 1,500 stored runs (2026-09-06). Set this and clear the old flags."
+    },
+    "--mmap": {
+      "group": "Model & Paths",
+      "level": "raw",
+      "widget": "toggle",
+      "label": "Memory-map model (mmap) — deprecated",
+      "tooltip": "DEPRECATED since llama.cpp b10107 in favor of --load-mode (still accepted; llama-server logs a warning at startup). --mmap = --load-mode mmap, --no-mmap = --load-mode none. Passed together with --mlock only the LAST of the two on the command line applies — set --load-mode (mmap+mlock, mlock or none) instead and clear this."
+    },
+    "--mlock": {
+      "group": "Model & Paths",
+      "level": "raw",
+      "widget": "toggle",
+      "label": "Lock model in RAM (mlock) — deprecated",
+      "tooltip": "DEPRECATED since llama.cpp b10107 in favor of --load-mode (still accepted; llama-server logs a warning at startup). --mlock = --load-mode mlock, which on b10152+ means locked WITHOUT mmap (b10107–b10142 spelled mmap-and-lock as 'mlock'). Passed together with --mmap / --no-mmap only the LAST of the two on the command line applies — set --load-mode (mmap+mlock or mlock) instead and clear this."
+    },
+    "--chat-template": {
+      "group": "Model & Paths",
+      "level": "tuned",
+      "widget": "text",
+      "label": "Chat template",
+      "tooltip": "Named built-in template. Leave empty to use the model's own."
+    },
+    "--chat-template-file": {
+      "group": "Model & Paths",
+      "level": "raw",
+      "widget": "path",
+      "label": "Chat template file"
+    },
+    "--alias": {
+      "group": "Model & Paths",
+      "level": "tuned",
+      "widget": "text",
+      "label": "API model alias",
+      "tooltip": "Name(s) served via /v1/models. Comma-separated, or one row per alias.",
+      "repeatable": true
+    },
+    "--n-gpu-layers": {
+      "group": "GPU / Offload",
+      "level": "simple",
+      "widget": "slider-int",
+      "min": 0,
+      "maxFrom": "layersPlusOne",
+      "label": "GPU layers (-ngl)",
+      "tooltip": "Layers stored in VRAM. 99 (or 'all') = everything; llama.cpp clamps to the real layer count — Sindri shows the resolved number after launch.",
+      "allowText": [
+        "auto",
+        "all"
+      ]
+    },
+    "--n-cpu-moe": {
+      "group": "GPU / Offload",
+      "level": "simple",
+      "widget": "slider-int",
+      "min": 0,
+      "maxFrom": "layers",
+      "moeOnly": true,
+      "label": "CPU MoE layers (--n-cpu-moe)",
+      "tooltip": "Keeps the MoE expert weights of the first N layers on CPU. The single highest-leverage VRAM knob on MoE models."
+    },
+    "--cpu-moe": {
+      "group": "GPU / Offload",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "All MoE weights on CPU",
+      "moeOnly": true
+    },
+    "--flash-attn": {
+      "group": "GPU / Offload",
+      "level": "tuned",
+      "widget": "segmented",
+      "label": "Flash attention (-fa)"
+    },
+    "--split-mode": {
+      "group": "GPU / Offload",
+      "level": "raw",
+      "widget": "dropdown",
+      "label": "Multi-GPU split mode"
+    },
+    "--main-gpu": {
+      "group": "GPU / Offload",
+      "level": "raw",
+      "widget": "int",
+      "label": "Main GPU index"
+    },
+    "--tensor-split": {
+      "group": "GPU / Offload",
+      "level": "raw",
+      "widget": "text",
+      "label": "Tensor split"
+    },
+    "--kv-offload": {
+      "group": "GPU / Offload",
+      "level": "raw",
+      "widget": "toggle",
+      "label": "KV cache offload"
+    },
+    "--override-tensor": {
+      "group": "GPU / Offload",
+      "level": "raw",
+      "widget": "text",
+      "label": "Tensor buffer overrides (-ot)",
+      "repeatable": true
+    },
+    "--mmproj-offload": {
+      "group": "GPU / Offload",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "Vision encoder on GPU",
+      "danger": "Disabling this runs image encoding on the CPU — on large projectors a single image can take MINUTES and look like a hang (observed 2026-07-19)."
+    },
+    "--ctx-size": {
+      "group": "Context & Batching",
+      "level": "simple",
+      "widget": "slider-int",
+      "min": 0,
+      "maxFrom": "trainedCtx",
+      "softMax": true,
+      "step": 1024,
+      "label": "Context size (-c)",
+      "tooltip": "0 = use the model's trained context. Values beyond trained context are legitimate with RoPE scaling — Sindri warns but never blocks."
+    },
+    "--batch-size": {
+      "group": "Context & Batching",
+      "level": "tuned",
+      "widget": "pow2",
+      "choices": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "label": "Logical batch (-b)"
+    },
+    "--ubatch-size": {
+      "group": "Context & Batching",
+      "level": "tuned",
+      "widget": "pow2",
+      "choices": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "label": "Physical batch (-ub)",
+      "tooltip": "Must be <= logical batch size."
+    },
+    "--parallel": {
+      "group": "Context & Batching",
+      "level": "tuned",
+      "widget": "slider-int",
+      "min": 1,
+      "max": 16,
+      "label": "Server slots (-np)",
+      "tooltip": "Parallel request slots. Multiplies KV cache memory — watch the VRAM estimate."
+    },
+    "--threads": {
+      "group": "Context & Batching",
+      "level": "tuned",
+      "widget": "slider-int",
+      "min": -1,
+      "max": 64,
+      "label": "CPU threads (-t)"
+    },
+    "--cont-batching": {
+      "group": "Context & Batching",
+      "level": "raw",
+      "widget": "toggle",
+      "label": "Continuous batching"
+    },
+    "--context-shift": {
+      "group": "Context & Batching",
+      "level": "raw",
+      "widget": "toggle",
+      "label": "Context shift"
+    },
+    "--cache-type-k": {
+      "group": "KV Cache",
+      "level": "tuned",
+      "widget": "dropdown",
+      "label": "KV cache type (K)",
+      "danger": "Quantized K-cache trades quality for VRAM. Interaction with flash attention has changed across llama.cpp versions."
+    },
+    "--cache-type-v": {
+      "group": "KV Cache",
+      "level": "tuned",
+      "widget": "dropdown",
+      "label": "KV cache type (V)",
+      "danger": "Quantized V-cache historically required flash attention. Verify against your build."
+    },
+    "--temp": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "label": "Temperature"
+    },
+    "--top-k": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-int",
+      "min": 0,
+      "max": 200,
+      "label": "Top-K"
+    },
+    "--top-p": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "label": "Top-P"
+    },
+    "--min-p": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "label": "Min-P"
+    },
+    "--repeat-penalty": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "label": "Repeat penalty"
+    },
+    "--presence-penalty": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": -2,
+      "max": 2,
+      "step": 0.05,
+      "label": "Presence penalty"
+    },
+    "--frequency-penalty": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": -2,
+      "max": 2,
+      "step": 0.05,
+      "label": "Frequency penalty"
+    },
+    "--dry-multiplier": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "label": "DRY multiplier (0 = off)",
+      "tooltip": "DRY = 'Don't Repeat Yourself' (p-e-w's sampler, in llama.cpp since 2024). Penalises any token that would EXTEND a sequence already present in the context, so it targets verbatim loops and refrains rather than individual words the way repeat-penalty does. Penalty = multiplier × base^(match length − allowed length), on matches longer than the allowed length. 0 (the build default) disables it; the author's starting point is 0.8 with base 1.75 / allowed length 2. Present in --help on every installed build b10068–b10736 (verified 2026-09-01). llama-server logs the effective values PER REQUEST ('sampler params: … dry_multiplier = …') — Sindri shows the last one as the DRY row in requested-vs-actual.",
+      "danger": "Server flags are DEFAULTS only: a client that sends its own dry_multiplier overrides them per request — the built-in web UI does once its Settings > Penalties fields are edited, SillyTavern always does. If the DRY row in requested-vs-actual reads 0 while this is set, a client is overriding; fix it in the client, not here."
+    },
+    "--dry-base": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-float",
+      "min": 1,
+      "max": 4,
+      "step": 0.05,
+      "label": "DRY base",
+      "tooltip": "Growth rate of the DRY penalty: each repeated token beyond the allowed length multiplies the penalty by this. 1.75 is the build default and the author's recommendation. Below 1.0 llama.cpp treats DRY as disabled."
+    },
+    "--dry-allowed-length": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "slider-int",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "label": "DRY allowed length",
+      "tooltip": "Repeats up to this many tokens long are free; the penalty starts on the token that would make the match longer. Default 2. Raise it for code or structured output, where short exact repeats are legitimate."
+    },
+    "--dry-penalty-last-n": {
+      "group": "Sampling",
+      "level": "tuned",
+      "widget": "int",
+      "label": "DRY window (last N tokens)",
+      "tooltip": "How far back DRY looks for repeats. 0 disables DRY. THE DEFAULT IS BUILD-DEPENDENT: up to b10262 it is -1 (= whole context); from b10286 it is 64, and negative values are REJECTED at startup ('invalid dry-penalty-last-n = -1', verified live on b10549, 2026-09-01). Sindri's placeholder shows the active build's own default. A short window is cheap; a large one catches long-range loops at some per-token cost on big contexts.",
+      "danger": "Configs written for builds before b10286 often carry -1 for 'whole context'. On b10286+ that is an instant exit at arg parse. Use a large positive number instead (e.g. your context size)."
+    },
+    "--dry-sequence-breaker": {
+      "group": "Sampling",
+      "level": "raw",
+      "widget": "text",
+      "repeatable": true,
+      "newlineChip": true,
+      "label": "DRY sequence breakers",
+      "tooltip": "Strings at which DRY stops matching, so structural tokens are not counted as repeats. Build default set: newline, ':', '\"', '*'. Setting ANY breaker REPLACES that whole set (llama.cpp clears the defaults on the first one), so list every breaker you want; the value \"none\" removes all breakers. One row per breaker — llama-server takes the flag repeatedly. The newline chip stores a real newline character, which the command line cannot type but the spawn passes through intact."
+    },
+    "--logit-bias": {
+      "group": "Sampling",
+      "level": "raw",
+      "widget": "text",
+      "repeatable": true,
+      "label": "Logit bias",
+      "tooltip": "TOKEN_ID+BIAS or TOKEN_ID-BIAS, one row per token (e.g. 15043+1 makes token 15043 likelier). Server-side default for every request; a client that sends its own logit_bias overrides it."
+    },
+    "--seed": {
+      "group": "Sampling",
+      "level": "raw",
+      "widget": "int",
+      "label": "Seed"
+    },
+    "--reasoning-budget": {
+      "group": "Reasoning",
+      "level": "tuned",
+      "widget": "int",
+      "min": -1,
+      "label": "Reasoning budget",
+      "tooltip": "-1 = unrestricted thinking, 0 = disable thinking, N>0 = token budget. Budget enforcement works by injecting the end-of-thinking tag — it only works when llama.cpp RECOGNIZES the model's think markers. Merges with custom think tokens ignore the budget entirely and free-run CoT (9255 tokens on a budget of 0, a Gemma 4 merge, 2026-07-20)."
+    },
+    "--reasoning-format": {
+      "group": "Reasoning",
+      "level": "tuned",
+      "widget": "dropdown",
+      "label": "Reasoning format",
+      "tooltip": "Where a thinking model's thoughts go in the API response (the list comes from this build's --help): none = left inline in message.content; deepseek = moved to message.reasoning_content; deepseek-legacy = the <think> tags stay in content AND reasoning_content is filled; auto (the default) picks per chat template."
+    },
+    "--skip-chat-parsing": {
+      "group": "Reasoning",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "Pure content parser (skip chat parsing)",
+      "tooltip": "Forces llama.cpp to put EVERYTHING the model emits into message.content, even with a Jinja template loaded — no reasoning extraction, no tool-call extraction. Turn this on when the model's output shape and llama.cpp's chat parser disagree: on some Gemma 4 merges the parser rejects perfectly good output with HTTP 500 \"The model produced output that does not match the expected peg-gemma4 format\" (measured 2026-08-02).",
+      "danger": "This also disables TOOL-CALL parsing, and it is a server-level flag, so every client on this profile's proxy route is affected. Right for script/prose profiles; wrong for anything agentic."
+    },
+    "--reasoning": {
+      "group": "Reasoning",
+      "level": "tuned",
+      "widget": "segmented",
+      "label": "Reasoning",
+      "tooltip": "Whether the chat template opens the hidden think channel: auto = template default. Only exists in recent llama.cpp builds; on older builds use --reasoning-budget instead.",
+      "danger": "'off' does NOT stop a thinking-finetuned model from reasoning — it removes the hidden channel, so the reasoning spills into the visible answer and LOOKS like thinking turned on. And --reasoning-budget 0 only works when llama.cpp recognizes the model's think markers — custom-token merges (some of Gemma 4) ignore it and burn the whole response on CoT. For nonstandard thinkers the practical setting is auto with budget -1: let it think, keep it hidden (verified 2026-07-20)."
+    },
+    "--reasoning-effort": {
+      "group": "Reasoning",
+      "level": "tuned",
+      "widget": "segmented",
+      "choices": ["default", "low", "medium", "xhigh"],
+      "label": "Thinking level (reasoning effort)",
+      "tooltip": "Handed to the chat template as `reasoning_effort` — the server-wide DEFAULT for clients that do not send their own (a request carrying reasoning_effort or chat_template_kwargs wins per request). On Qwen 3.8 it is a soft instruction in the system prompt, not a token budget: xhigh (the template default) prepends \"think carefully, validate assumptions, consider alternatives\"; low prepends \"keep your thinking brief\"; medium prepends nothing. `default` leaves it to the template. Live-verified on b10642, 2026-09-02.",
+      "danger": "The TEMPLATE decides which levels exist. Qwen 3.8 accepts xhigh / medium / low only — `high` (Claude Code's default, and one llama-server's own help lists) makes the server start healthy and then answer EVERY chat request with HTTP 500 \"Unexpected reasoning effort\". Sindri blocks a level the model's template rejects; the same check covers reasoning_effort inside --chat-template-kwargs."
+    },
+    "--reasoning-preserve": {
+      "group": "Reasoning",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "Preserve reasoning across turns",
+      "tooltip": "Keeps earlier turns' thinking in the rendered history instead of only the last assistant message. Only meaningful on templates that declare supports_preserve_reasoning — llama-server logs \"chat template supports preserving reasoning, consider enabling it via --reasoning-preserve\" at init when the model's does (Qwen 3.8 does). Costs context: every preserved trace stays in the prompt."
+    },
+    "--chat-template-kwargs": {
+      "group": "Reasoning",
+      "level": "raw",
+      "widget": "text",
+      "label": "Chat template kwargs (JSON)",
+      "tooltip": "Extra variables for the Jinja template as a JSON object, e.g. {\"reasoning_effort\":\"medium\"} or {\"enable_thinking\":false}. Same precedence as the flags above: a request's own chat_template_kwargs override these per key. Prefer the dedicated controls when one exists; this is the escape hatch for template variables Sindri has no field for."
+    },
+    "--host": {
+      "group": "Server",
+      "level": "raw",
+      "widget": "text",
+      "label": "Host",
+      "managedBySindri": true,
+      "tooltip": "Sindri injects 127.0.0.1 at launch; a profile value here is ignored for supervised runs."
+    },
+    "--port": {
+      "group": "Server",
+      "level": "raw",
+      "widget": "int",
+      "label": "Port",
+      "managedBySindri": true,
+      "tooltip": "Sindri assigns an ephemeral port at spawn (required for the future swap proxy). A profile value here is ignored for supervised runs."
+    },
+    "--api-key": {
+      "group": "Server",
+      "level": "tuned",
+      "widget": "text",
+      "label": "API key",
+      "repeatable": true
+    },
+    "--jinja": {
+      "group": "Server",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "Jinja templating"
+    },
+    "--embedding": {
+      "group": "Server",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "Embedding server",
+      "danger": "For embedding models only. The server then answers /v1/embeddings and nothing else: a chat request to it is an HTTP 500. An embedding model WITHOUT this is a server that can do nothing. Tick 'beside others' on the profile so it sits next to your chat model."
+    },
+    "--pooling": {
+      "group": "Server",
+      "level": "raw",
+      "widget": "segmented",
+      "label": "Embedding pooling"
+    },
+    "--webui": {
+      "group": "Server",
+      "level": "tuned",
+      "widget": "toggle",
+      "label": "Web UI"
+    },
+    "--webui-config": {
+      "group": "Server",
+      "level": "tuned",
+      "widget": "text",
+      "label": "Web UI defaults (JSON)",
+      "tooltip": "Seeds default settings for llama-server's built-in web UI (served at /props as ui_settings). The System prompt box at the top of the editor edits the systemMessage key in this JSON; other keys pass through untouched. Invalid JSON makes llama-server exit at startup — Sindri blocks it pre-launch."
+    },
+    "--webui-config-file": {
+      "group": "Server",
+      "level": "raw",
+      "widget": "path",
+      "label": "Web UI defaults file",
+      "tooltip": "JSON file version of --webui-config."
+    },
+    "--metrics": {
+      "group": "Server",
+      "level": "raw",
+      "widget": "toggle",
+      "label": "Prometheus metrics"
+    },
+    "--timeout": {
+      "group": "Server",
+      "level": "raw",
+      "widget": "int",
+      "label": "HTTP timeout (s)"
+    },
+    "--model-draft": {
+      "group": "Speculative Decoding",
+      "level": "tuned",
+      "widget": "path",
+      "draftSuggest": true,
+      "label": "Draft model (-md)",
+      "tooltip": "The drafting model. Required for draft-simple/eagle3. ALSO used with draft-mtp when the MTP head lives in a companion file (Gemma4 *-assistant) rather than in the model itself. Not needed for draft-mtp when the model carries its own head, nor for any ngram-* mode."
+    },
+    "--gpu-layers-draft": {
+      "group": "Speculative Decoding",
+      "level": "tuned",
+      "widget": "int",
+      "label": "Draft GPU layers"
+    },
+    "--n-cpu-moe-draft": {
+      "group": "Speculative Decoding",
+      "level": "raw",
+      "widget": "int",
+      "label": "Draft CPU MoE layers"
+    },
+    "--ctx-size-draft": {
+      "group": "Speculative Decoding",
+      "level": "raw",
+      "widget": "int",
+      "label": "Draft context size"
+    },
+    "--spec-type": {
+      "group": "Speculative Decoding",
+      "level": "tuned",
+      "widget": "dropdown",
+      "label": "Speculative decoding",
+      "tooltip": "How llama.cpp drafts tokens ahead of the model. Three working shapes, all live-verified: (1) the model has its own MTP head — draft-mtp, no draft model needed (Qwen3.5/3.6 MTP builds); (2) an ordinary small sibling model — draft-simple plus a draft model; (3) a companion assistant head (e.g. Gemma4's *-assistant: a few layers, its own MTP head) — draft-mtp AND the draft model together. The ngram-* modes need no second model at all. Values come from your build's --help, so this list follows llama.cpp.",
+      "danger": "Driving a drafter in the wrong mode fails in three different ways, none of them obvious: draft-mtp without any MTP head exits at load; a companion head under draft-simple loads, says 'speculative decoding context initialized', then 500s on the FIRST request; and under draft-eagle3 llama.cpp logs 'draft model is not eagle3', SILENTLY DISABLES speculation and serves normally — so it looks like it worked and is just no faster. Sindri blocks the detectable cases before launch and shows the real mode (and draft acceptance rate) in the requested-vs-actual panel after it. Verified b10152, 2026-07-28."
+    },
+    "--spec-draft-n-max": {
+      "group": "Speculative Decoding",
+      "level": "tuned",
+      "widget": "int",
+      "label": "Draft max tokens",
+      "tooltip": "How many tokens to draft per step. Replaces the removed --draft-max."
+    },
+    "--spec-draft-n-min": {
+      "group": "Speculative Decoding",
+      "level": "raw",
+      "widget": "int",
+      "label": "Draft min tokens",
+      "tooltip": "Replaces the removed --draft-min."
+    },
+    "--reverse-prompt": {
+      "group": "Advanced",
+      "level": "raw",
+      "widget": "text",
+      "repeatable": true,
+      "label": "Reverse prompt (stop string)",
+      "tooltip": "Halt generation at this string. One row per string — llama-server takes the flag repeatedly."
+    },
+    "--lora": {
+      "group": "Model & Paths",
+      "level": "raw",
+      "widget": "path",
+      "repeatable": true,
+      "label": "LoRA adapter",
+      "tooltip": "Path to a LoRA adapter GGUF. Comma-separated, or one row per adapter. Each path is checked before launch."
+    },
+    "--control-vector": {
+      "group": "Model & Paths",
+      "level": "raw",
+      "widget": "path",
+      "repeatable": true,
+      "label": "Control vector",
+      "tooltip": "Path to a control-vector GGUF. Comma-separated, or one row per vector. Each path is checked before launch."
+    },
+    "--override-kv": {
+      "group": "Advanced",
+      "level": "raw",
+      "widget": "text",
+      "repeatable": true,
+      "label": "Override model metadata (KV)",
+      "tooltip": "KEY=TYPE:VALUE, types int / float / bool / str. Comma-separated, or one row per override. Advanced: this rewrites what llama.cpp believes about the model."
+    }
+  },
+  "unrecognizedHints": {
+    "--reasoning": "Recent llama.cpp builds add --reasoning [on|off|auto], but THIS build does not have it. Older builds control thinking with --reasoning-budget N (-1 = unrestricted, 0 = off) and --reasoning-format. Configs circulating on X often assume the newest build.",
+    "--reasoning-effort": "Recent llama.cpp builds add --reasoning-effort LEVEL (handed to the chat template as reasoning_effort), but THIS build does not have it. If the build has --chat-template-kwargs, pass {\"reasoning_effort\":\"medium\"} through that; otherwise send reasoning_effort per request from the client.",
+    "--ncmoe": "Some llama.cpp versions alias --n-cpu-moe as --ncmoe / -ncmoe; this build does not recognize this spelling. Use --n-cpu-moe N.",
+    "--gpu-split": "Not a llama.cpp flag. Multi-GPU splitting is --split-mode plus --tensor-split.",
+    "--ctx": "Not a llama.cpp flag. Context size is -c / --ctx-size N.",
+    "--n-gpu": "Not a llama.cpp flag. GPU offload is -ngl / --n-gpu-layers N.",
+    "--draft-max": "renamed — recent llama.cpp builds removed --draft-max (it stays in --help as a stub that exits at startup). Use --spec-draft-n-max, or --spec-ngram-mod-n-max for ngram drafting.",
+    "--draft-min": "renamed — recent llama.cpp builds removed --draft-min. Use --spec-draft-n-min, or --spec-ngram-mod-n-min for ngram drafting.",
+    "--mmap": "removed — llama.cpp dropped --mmap / --no-mmap at b10893 (deprecated from b10107; b10867 is the last build that lists them) and exits with 'invalid argument'. Use --load-mode mmap (or none for --no-mmap).",
+    "--no-mmap": "removed — llama.cpp dropped --mmap / --no-mmap at b10893 and exits with 'invalid argument'. Use --load-mode none.",
+    "--mlock": "removed — llama.cpp dropped --mlock at b10893 and exits with 'invalid argument'. Use --load-mode mlock, or mmap+mlock to map and lock.",
+    "--direct-io": "removed — llama.cpp dropped --direct-io at b10893 and exits with 'invalid argument'. Use --load-mode dio.",
+    "--load-mode": "Builds from b10107 replace --mmap / --no-mmap, --mlock and --direct-io with --load-mode MODE; THIS build predates it, so use the old flags here."
+  },
+  "rules": [
+    {
+      "id": "kv-quant-v-needs-flash-attn",
+      "builds": {
+        "min": null,
+        "max": null
+      },
+      "if": {
+        "flag": "--cache-type-v",
+        "notIn": [
+          "f16",
+          "f32",
+          "bf16"
+        ]
+      },
+      "requires": {
+        "flag": "--flash-attn",
+        "in": [
+          "on",
+          "auto"
+        ]
+      },
+      "severity": "warn",
+      "message": "Quantized V-cache has historically required flash attention enabled. This interaction has CHANGED across llama.cpp versions — if your build accepts it, edit or delete this rule in flag-overlay.json (Settings > Open overlay)."
+    },
+    {
+      "id": "mmproj-cpu-encode",
+      "builds": {
+        "min": null,
+        "max": null
+      },
+      "if": {
+        "flag": "--mmproj-offload",
+        "equals": "false"
+      },
+      "requires": {
+        "flag": "--mmproj",
+        "isSet": false
+      },
+      "severity": "warn",
+      "message": "--no-mmproj-offload forces the vision encoder onto the CPU: a single image can take minutes to encode and look like a hang (observed with a ~3600-token projector, 2026-07-19). It usually rides in with configs written for smaller GPUs — remove it unless the projector genuinely doesn't fit in VRAM."
+    },
+    {
+      "id": "dry-last-n-negative",
+      "builds": {
+        "min": 10286,
+        "max": null
+      },
+      "if": {
+        "flag": "--dry-penalty-last-n",
+        "equals": "-1"
+      },
+      "requires": {
+        "flag": "--dry-penalty-last-n",
+        "isSet": false
+      },
+      "severity": "block",
+      "message": "--dry-penalty-last-n -1 meant 'whole context' up to b10262; from b10286 llama-server rejects any negative value at startup ('error: invalid dry-penalty-last-n = -1', verified live on b10549, 2026-09-01). Use 0 to disable DRY, or a positive window (e.g. your context size)."
+    },
+    {
+      "id": "load-mode-last-wins",
+      "builds": {
+        "min": 10107,
+        "max": 10867
+      },
+      "if": {
+        "flag": "--mlock",
+        "equals": "true"
+      },
+      "requires": {
+        "flag": "--mmap",
+        "isSet": false
+      },
+      "severity": "warn",
+      "message": "--mlock and --mmap / --no-mmap are both set. Since b10107 each deprecated flag SETS the load mode and the last one on the command line wins (--mmap→mmap, --no-mmap→none, --mlock→mlock), so this profile gets one of them, never both: the same --mmap --mlock args landed on mmap 374 times and on mlock 123 times across 1,500 stored runs (2026-09-06). Clear both and set --load-mode (mmap+mlock, mlock or none)."
+    },
+    {
+      "id": "gemma4-image-ubatch",
+      "builds": {
+        "min": 10840,
+        "max": null
+      },
+      "model": {
+        "architecture": [
+          "gemma4"
+        ]
+      },
+      "if": {
+        "flag": "--mmproj",
+        "isSet": true
+      },
+      "requiresAny": [
+        {
+          "flag": "--ubatch-size",
+          "gte": 1120
+        },
+        {
+          "flag": "--image-max-tokens",
+          "lt": 513
+        }
+      ],
+      "severity": "warn",
+      "message": "A Gemma 4 image is decoded in ONE non-causal batch that must fit inside the micro-batch (-ub, default 512). An image with more tokens than -ub aborts llama-server on that request (GGML_ASSERT 'non-causal attention requires n_ubatch >= n_tokens') and on every retry of it. Images ran 920-1,110 tokens here on b10970+: across 152 stored vision runs every Gemma 4 image over -ub aborted (63 of 63) and every one under it decoded (26 of 26), and none failed at -ub 2048 (2026-10-07). Set --ubatch-size 2048 (with --batch-size at least as large; it raises the compute buffer, so re-check VRAM on a profile tuned to the wall), or cap images with --image-max-tokens 512 at the cost of image detail."
+    }
+  ]
+}

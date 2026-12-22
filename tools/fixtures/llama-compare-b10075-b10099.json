@@ -1,0 +1,150 @@
+{
+  "status": "ahead",
+  "total_commits": 24,
+  "commits": [
+    {
+      "sha": "305ba519ab61cdff8044922cba2347826a04453f",
+      "commit": {
+        "message": "CUDA: vectorize same-type get_rows with int4 copy (#25929)"
+      }
+    },
+    {
+      "sha": "5735e10c49f72cdc7f607daaae7719189b7a0c9a",
+      "commit": {
+        "message": "ggml-openvino: Add GGML_BACKEND_DL_IMPL invocation for OpenVINO backend (#25795)"
+      }
+    },
+    {
+      "sha": "f0480101800d33a72ed58fa86a8a6be01b54bd52",
+      "commit": {
+        "message": "vulkan: Refactor vk_queue to use per-instance mutexes and unique handles (#23570)"
+      }
+    },
+    {
+      "sha": "40b740ad05c531b9d57aca6698c3ed553a9e784c",
+      "commit": {
+        "message": "server : properly handle null llama_context (#25868)"
+      }
+    },
+    {
+      "sha": "fd41bf65a2e0013b1ecafa832f8ce6f18b1753e8",
+      "commit": {
+        "message": "server: return 400 instead of 500 on validation error with X-Conversation-Id (#25760)"
+      }
+    },
+    {
+      "sha": "60f6a17704163e0273bfadb9abb30deb14270f7f",
+      "commit": {
+        "message": "common: resolve draft repo to its requested sidecar (#25955)"
+      }
+    },
+    {
+      "sha": "fb0e6b621917488d623437349fb5361e0ac21c70",
+      "commit": {
+        "message": "kleidiai : warn once when a weight type has no KleidiAI kernel (#25701)"
+      }
+    },
+    {
+      "sha": "846e991ec3c7ccec49112ff2c5b00b710e5f551d",
+      "commit": {
+        "message": "cuda: add sqrt_softplus in topk-moe for dsv4 (#25896)"
+      }
+    },
+    {
+      "sha": "71102a73f2042d9aacae2d6dc70874a8611b8361",
+      "commit": {
+        "message": "hexagon: check tensor type when reusing descriptors (#25968)"
+      }
+    },
+    {
+      "sha": "b4aa7dd477acf065a3b9c6a8cf324c904da1a834",
+      "commit": {
+        "message": "mtmd : use align_corners for qwen3vl vision position embedding interpolation (#25781)"
+      }
+    },
+    {
+      "sha": "66e4bf7e592a98dfefcb15202fc5926967dc734e",
+      "commit": {
+        "message": "convert: fix handle HunyuanVL XD-RoPE config (#25514)"
+      }
+    },
+    {
+      "sha": "1f66c3ce1c26c95db3fadb734086c7d9fba23bb9",
+      "commit": {
+        "message": "Add support for Laguna XS.2 & M.1 (#25165)"
+      }
+    },
+    {
+      "sha": "67b9b0e7f6ce45d929a4411907d3c48ec719e81c",
+      "commit": {
+        "message": "llama-arch: fix DeepSeek4 APE tensor op (#25945)"
+      }
+    },
+    {
+      "sha": "c5a4a0bb832fcdb44487996150b3141490fdff69",
+      "commit": {
+        "message": "cuda: GET_ROWS quants (#25962)"
+      }
+    },
+    {
+      "sha": "7347430f4466d4f55cfb841974ee64b80fc18d93",
+      "commit": {
+        "message": "webgpu : add CONV_2D_DW (depthwise conv2d) kernel (#25847)"
+      }
+    },
+    {
+      "sha": "b4d6c7d8ff69c2e05e4e8ee7e6e710a08abd7b45",
+      "commit": {
+        "message": "ci : fix SYCL package shared library lookup (#25987)"
+      }
+    },
+    {
+      "sha": "3ce7da2c852c538c4c5f9806da27029cf8c9cc4a",
+      "commit": {
+        "message": "ggml: enable PowerPC backend variants on AIX (#25983)"
+      }
+    },
+    {
+      "sha": "f534da26e4ab045b6899adc07cd2b9a065355ce9",
+      "commit": {
+        "message": "Fix DeepSeek4 crafted template (#25414)"
+      }
+    },
+    {
+      "sha": "6d5a910c503df242457b2e83f4918d422c0a68ab",
+      "commit": {
+        "message": "common: infer the speculative type from the draft repo sidecars (#25989)"
+      }
+    },
+    {
+      "sha": "e8e6c7af2456fd50bb62f7a2bbd642e6fb14ae77",
+      "commit": {
+        "message": "minor: fix reasoning preserve var for DS4 [no ci] (#25999)"
+      }
+    },
+    {
+      "sha": "61328e6a9150b5d83f70416c93d2dfa607b442d0",
+      "commit": {
+        "message": "feat(ui): add symbolic math support to JS sandbox via nerdamer (#25948)"
+      }
+    },
+    {
+      "sha": "e0833bf6860c29fc4efc0e33699dd48f8c23dcc5",
+      "commit": {
+        "message": "mtmd: use RAII for setting and resetting non-causal attention (#25723)"
+      }
+    },
+    {
+      "sha": "0278d8362d78c5de291bc03b76016f7f74b2ab77",
+      "commit": {
+        "message": "hexagon: activation ops update (#25974)"
+      }
+    },
+    {
+      "sha": "1a064ab0921238c1daa397d6f4a900ef33884de2",
+      "commit": {
+        "message": "CUDA: Improve NVFP4 W4A4 activation quantization (#25730)"
+      }
+    }
+  ]
+}

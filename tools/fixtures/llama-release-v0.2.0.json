@@ -1,0 +1,17 @@
+{
+ "$comment": "Captured 2026-08-22 from GET /releases/tags/v0.2.0 (body truncated before the changelog). First stable semver release: no binaries, nightly-tag.txt names the matching bNNNN.",
+ "tag_name": "v0.2.0",
+ "name": "v0.2.0",
+ "prerelease": false,
+ "draft": false,
+ "published_at": "2026-08-21T18:32:48Z",
+ "target_commitish": "5a32f7b66ef6cfb3e60deea26e3454cc6ad3438c",
+ "body": "## Overview\r\n\r\nThis version marks the beginning of consistent semantic versioning for `llama.cpp`. The main goal is to make the job of downstream projects and users simpler when deciding which version of `llama.cpp`/`ggml` to distribute and use. The new version tags of the format `vX.Y.Z` will mark \"stable\" versions of `llama.cpp`. The usual `b[NUM]` tags remain as before - created on almost every commit to the `master` branch. The `b` tags can be considered as \"nightly\" or \"dev\" versions with the latest functionality available, though these could be more unstable.\r\n\r\nTo summarize:\r\n\r\n- tag `vX.Y.Z` - stable, slower release cadence, recommended for downstream distribution and casual users\r\n- tag `b[NUM]` - bleeding edge, faster release cadence, recommended for developers and technical users\r\n\r\n**More info:** [dist : releases and versioning of ggml-org projects](https://github.com/ggml-org/ggml/discussions/1579)\r\n\r\n## Assets\r\n\r\n**Nightly build:** [b10566](https://github.com/ggml-org/llama.cpp/releases/tag/b10566)\r\n\r\n**Web UI:** the `nightly-tag.txt` asset contains the tag of the corresponding nightly release",
+ "assets": [
+  {
+   "name": "nightly-tag.txt",
+   "size": 7,
+   "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/v0.2.0/nightly-tag.txt"
+  }
+ ]
+}

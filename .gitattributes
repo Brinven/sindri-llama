@@ -1,0 +1,8 @@
+# Every text file checks out LF on every machine (the tree already is LF;
+# core.autocrlf=true on the dev box only produced "LF will be replaced by
+# CRLF" warnings for it). Session 6, 2026-09-06.
+* text=auto eol=lf
+
+# cmd.exe cannot parse lone-LF batch files. The launchers must check out CRLF
+# on every machine, not only where core.autocrlf happens to be true.
+*.bat text eol=crlf

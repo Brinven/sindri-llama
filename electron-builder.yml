@@ -1,0 +1,60 @@
+appId: com.axlyscustoms.sindri
+productName: Sindri
+directories:
+  output: dist
+files:
+  - out/**
+  # better-sqlite3 13 ships eight prebuilt N-API binaries plus the C sources it
+  # could compile from (deps/, src/, binding.gyp). electron-builder unpacks the
+  # whole module because it holds a .node, so everything but lib/ and the one
+  # win32-x64 binary is excluded here (2026-09-06, session 6). Look inside
+  # dist/win-unpacked/resources/app.asar.unpacked after any change to this.
+  - "!node_modules/better-sqlite3/{deps,src,build,binding.gyp}"
+  - "!node_modules/better-sqlite3/prebuilds/{darwin-arm64,darwin-x64,linux-arm64,linux-x64,linuxmusl-arm64,linuxmusl-x64,win32-arm64}.node"
+# No gyp-built native module remains (better-sqlite3 13 and koffi both ship
+# prebuilt N-API binaries), so the rebuild step has nothing to build: on 13 it
+# only ran node-gyp configure and left .vcxproj files inside the package.
+npmRebuild: false
+extraResources:
+  - from: resources/flag-overlay.json
+    to: flag-overlay.json
+  # The tray icon as a real file beside the app (tray.js iconPath).
+  - from: assets/icon/icon-small-32.png
+    to: tray-icon.png
+# Licences, beside the exe. MIT asks that its text goes along with every copy, and
+# the bundler drops the notices of what it builds into the pages. A `from` that is
+# not there is passed over without an error: gate m0 looks at each file, and names
+# a package in the app that is missing here.
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: node_modules/react/LICENSE
+    to: licenses/react.txt
+  - from: node_modules/react-dom/LICENSE
+    to: licenses/react-dom.txt
+  - from: node_modules/scheduler/LICENSE
+    to: licenses/scheduler.txt
+  - from: node_modules/tailwindcss/LICENSE
+    to: licenses/tailwindcss.txt
+  - from: node_modules/better-sqlite3/LICENSE
+    to: licenses/better-sqlite3.txt
+  - from: node_modules/node-addon-api/LICENSE.md
+    to: licenses/node-addon-api.txt
+  - from: node_modules/koffi/LICENSE.txt
+    to: licenses/koffi.txt
+  - from: node_modules/js-yaml/LICENSE
+    to: licenses/js-yaml.txt
+  - from: node_modules/argparse/LICENSE
+    to: licenses/argparse.txt
+asarUnpack:
+  - "**/*.node"
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: "Sindri-Setup-${version}.${ext}"

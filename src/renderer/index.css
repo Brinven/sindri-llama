@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Sindri — forge palette. Dark iron surfaces, ember accent. */
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+
+  --color-surface-950: #0b0b0e;
+  --color-surface-900: #111116;
+  --color-surface-850: #16161d;
+  --color-surface-800: #1c1c25;
+  --color-surface-700: #262633;
+  --color-surface-600: #33334a;
+
+  --color-accent: #e8853b;        /* forge ember */
+  --color-accent-dim: #a35a24;
+  --color-accent-soft: #f0a468;
+
+  --color-text-primary: #e8e6e3;
+  --color-text-muted: #9b98a3;
+  --color-text-faint: #66636e;
+
+  --color-ok: #6fbf73;
+  --color-warn: #e0b34c;
+  --color-fail: #e06055;
+  --color-info: #5b9dd9;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-surface-950 text-text-primary antialiased font-sans;
+  overflow: hidden;
+}
+
+/* Slider styling: paired with a numeric box everywhere (AD-3), so keep it lean */
+input[type="range"] {
+  @apply h-1.5 appearance-none rounded bg-surface-700 accent-accent;
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply h-3.5 w-3.5 appearance-none rounded-full bg-accent;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-surface-700); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-surface-600); }
+
+.mono { font-family: "Cascadia Mono", Consolas, monospace; }

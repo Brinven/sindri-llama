@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+*.log
+tasks/lessons.md
+.DS_Store
+Thumbs.db
+ui-shot.png
+.claude/settings.local.json
+tools/smoke.local.env

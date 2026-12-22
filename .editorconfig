@@ -1,0 +1,21 @@
+# EditorConfig — https://editorconfig.org (added 2026-09-06, hygiene session 5)
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# cmd.exe cannot parse lone-LF batch files (see .gitattributes).
+[*.bat]
+end_of_line = crlf
+
+# Markdown uses trailing double-spaces for hard breaks in places.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.py]
+indent_size = 4

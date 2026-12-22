@@ -1,0 +1,1129 @@
+{
+ "$comment": "Captured 2026-08-22 from GET /repos/ggml-org/llama.cpp/releases?per_page=30, slimmed to win/cudart assets. The day after llama.cpp began semantic versioning: v0.2.0 (stable, no binaries, prerelease=false) sits among bNNNN nightlies (prerelease=true, binaries). GitHub /releases/latest now returns the stable one. Trimmed to the first 16 entries (through b10566, the nightly v0.2.0 was cut from); note b10549 is listed before the older b10573 \u2014 upstream publishes out of order, so \"newest\" must be by build number.",
+ "releases": [
+  {
+   "tag_name": "b10586",
+   "name": "b10586",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T16:03:58Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-cpu-arm64.zip",
+     "size": 11905853,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-cpu-x64.zip",
+     "size": 18130251,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-cuda-12.4-x64.zip",
+     "size": 250493134,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-cuda-13.3-x64.zip",
+     "size": 146420763,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-cuda-13.4-arm64.zip",
+     "size": 140030449,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-opencl-adreno-arm64.zip",
+     "size": 12628460,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-openvino-2026.3-x64.zip",
+     "size": 80166239,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-rocm-7.14-x64.zip",
+     "size": 196184005,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-sycl-x64.zip",
+     "size": 119359425,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10586-bin-win-vulkan-x64.zip",
+     "size": 34467990,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10586/llama-b10586-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10585",
+   "name": "b10585",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T15:40:46Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-cpu-arm64.zip",
+     "size": 11906059,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-cpu-x64.zip",
+     "size": 18130543,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-cuda-12.4-x64.zip",
+     "size": 250493695,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-cuda-13.3-x64.zip",
+     "size": 146421324,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-cuda-13.4-arm64.zip",
+     "size": 140030778,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-opencl-adreno-arm64.zip",
+     "size": 12628878,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-openvino-2026.3-x64.zip",
+     "size": 80166287,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-rocm-7.14-x64.zip",
+     "size": 196184565,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-sycl-x64.zip",
+     "size": 119359985,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10585-bin-win-vulkan-x64.zip",
+     "size": 34468550,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10585/llama-b10585-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10584",
+   "name": "b10584",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T15:06:15Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-cpu-arm64.zip",
+     "size": 12353835,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-cpu-x64.zip",
+     "size": 18593796,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-cuda-12.4-x64.zip",
+     "size": 250973204,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-cuda-13.3-x64.zip",
+     "size": 146900835,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-cuda-13.4-arm64.zip",
+     "size": 140494344,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-opencl-adreno-arm64.zip",
+     "size": 13092356,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-openvino-2026.3-x64.zip",
+     "size": 80396404,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-rocm-7.14-x64.zip",
+     "size": 196955998,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-sycl-x64.zip",
+     "size": 119839495,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10584-bin-win-vulkan-x64.zip",
+     "size": 34948050,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10584/llama-b10584-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10582",
+   "name": "b10582",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T12:57:30Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-cpu-arm64.zip",
+     "size": 12352637,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-cpu-x64.zip",
+     "size": 18592859,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-cuda-12.4-x64.zip",
+     "size": 250973879,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-cuda-13.3-x64.zip",
+     "size": 146901508,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-cuda-13.4-arm64.zip",
+     "size": 140494881,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-opencl-adreno-arm64.zip",
+     "size": 13092893,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-openvino-2026.3-x64.zip",
+     "size": 80396131,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-rocm-7.14-x64.zip",
+     "size": 196956675,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-sycl-x64.zip",
+     "size": 119840170,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10582-bin-win-vulkan-x64.zip",
+     "size": 34948736,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10582/llama-b10582-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10581",
+   "name": "b10581",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T10:13:08Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-cpu-arm64.zip",
+     "size": 12352568,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-cpu-x64.zip",
+     "size": 18593020,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-cuda-12.4-x64.zip",
+     "size": 250973730,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-cuda-13.3-x64.zip",
+     "size": 146901364,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-cuda-13.4-arm64.zip",
+     "size": 140494426,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-opencl-adreno-arm64.zip",
+     "size": 13092527,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-openvino-2026.3-x64.zip",
+     "size": 80396058,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-rocm-7.14-x64.zip",
+     "size": 196956512,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-sycl-x64.zip",
+     "size": 119840021,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10581-bin-win-vulkan-x64.zip",
+     "size": 34948586,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10581/llama-b10581-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10580",
+   "name": "b10580",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T09:33:51Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-cpu-arm64.zip",
+     "size": 12352519,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-cpu-x64.zip",
+     "size": 18593017,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-cuda-12.4-x64.zip",
+     "size": 250973510,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-cuda-13.3-x64.zip",
+     "size": 146901143,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-cuda-13.4-arm64.zip",
+     "size": 140494863,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-opencl-adreno-arm64.zip",
+     "size": 13092874,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-openvino-2026.3-x64.zip",
+     "size": 80421481,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-rocm-7.14-x64.zip",
+     "size": 196956302,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-sycl-x64.zip",
+     "size": 119839803,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10580-bin-win-vulkan-x64.zip",
+     "size": 34948368,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10580/llama-b10580-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10578",
+   "name": "b10578",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T09:10:17Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-cpu-arm64.zip",
+     "size": 12347074,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-cpu-x64.zip",
+     "size": 18587377,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-cuda-12.4-x64.zip",
+     "size": 250968575,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-cuda-13.3-x64.zip",
+     "size": 146896204,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-cuda-13.4-arm64.zip",
+     "size": 140490319,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-opencl-adreno-arm64.zip",
+     "size": 13088448,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-openvino-2026.3-x64.zip",
+     "size": 80389474,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-rocm-7.14-x64.zip",
+     "size": 196951285,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-sycl-x64.zip",
+     "size": 119834865,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10578-bin-win-vulkan-x64.zip",
+     "size": 34943431,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10578/llama-b10578-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10577",
+   "name": "b10577",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T08:13:36Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-cpu-arm64.zip",
+     "size": 12347657,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-cpu-x64.zip",
+     "size": 18590793,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-cuda-12.4-x64.zip",
+     "size": 250973083,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-cuda-13.3-x64.zip",
+     "size": 146900713,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-cuda-13.4-arm64.zip",
+     "size": 140491155,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-opencl-adreno-arm64.zip",
+     "size": 13089166,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-openvino-2026.3-x64.zip",
+     "size": 80389197,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-rocm-7.14-x64.zip",
+     "size": 196955797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-sycl-x64.zip",
+     "size": 119839373,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10577-bin-win-vulkan-x64.zip",
+     "size": 34947937,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10577/llama-b10577-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10576",
+   "name": "b10576",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T07:49:02Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-cpu-arm64.zip",
+     "size": 12347034,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-cpu-x64.zip",
+     "size": 18590304,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-cuda-12.4-x64.zip",
+     "size": 250972878,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-cuda-13.3-x64.zip",
+     "size": 146900510,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-cuda-13.4-arm64.zip",
+     "size": 140490406,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-opencl-adreno-arm64.zip",
+     "size": 13088445,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-openvino-2026.3-x64.zip",
+     "size": 80389136,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-rocm-7.14-x64.zip",
+     "size": 196955589,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-sycl-x64.zip",
+     "size": 119839170,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10576-bin-win-vulkan-x64.zip",
+     "size": 34947734,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10576/llama-b10576-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "v0.2.0",
+   "name": "v0.2.0",
+   "prerelease": false,
+   "draft": false,
+   "published_at": "2026-08-21T18:32:48Z",
+   "assets": [
+    {
+     "name": "nightly-tag.txt",
+     "size": 7,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/v0.2.0/nightly-tag.txt"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10549",
+   "name": "b10549",
+   "prerelease": false,
+   "draft": false,
+   "published_at": "2026-08-21T09:23:07Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-cpu-arm64.zip",
+     "size": 12339627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-cpu-x64.zip",
+     "size": 18581129,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-cuda-12.4-x64.zip",
+     "size": 250969968,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-cuda-13.3-x64.zip",
+     "size": 146945631,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-cuda-13.4-arm64.zip",
+     "size": 140464825,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-opencl-adreno-arm64.zip",
+     "size": 13076001,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-openvino-2026.3-x64.zip",
+     "size": 80380973,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-rocm-7.14-x64.zip",
+     "size": 196944032,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-sycl-x64.zip",
+     "size": 119820277,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10549-bin-win-vulkan-x64.zip",
+     "size": 34936498,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10549/llama-b10549-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10573",
+   "name": "b10573",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T05:39:21Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-cpu-arm64.zip",
+     "size": 12347465,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-cpu-x64.zip",
+     "size": 18590450,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-cuda-12.4-x64.zip",
+     "size": 250972941,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-cuda-13.3-x64.zip",
+     "size": 146900572,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-cuda-13.4-arm64.zip",
+     "size": 140490338,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-opencl-adreno-arm64.zip",
+     "size": 13088350,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-openvino-2026.3-x64.zip",
+     "size": 80415522,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-rocm-7.14-x64.zip",
+     "size": 196955652,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-sycl-x64.zip",
+     "size": 119848426,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10573-bin-win-vulkan-x64.zip",
+     "size": 34947796,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10573/llama-b10573-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10569",
+   "name": "b10569",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-22T01:17:52Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-cpu-arm64.zip",
+     "size": 12346772,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-cpu-x64.zip",
+     "size": 18590236,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-cuda-12.4-x64.zip",
+     "size": 250972679,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-cuda-13.3-x64.zip",
+     "size": 146900309,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-cuda-13.4-arm64.zip",
+     "size": 140489840,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-opencl-adreno-arm64.zip",
+     "size": 13084424,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-openvino-2026.3-x64.zip",
+     "size": 80388355,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-rocm-7.14-x64.zip",
+     "size": 196955417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-sycl-x64.zip",
+     "size": 119848015,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10569-bin-win-vulkan-x64.zip",
+     "size": 34947535,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10569/llama-b10569-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10568",
+   "name": "b10568",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-21T22:56:01Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-cpu-arm64.zip",
+     "size": 12339613,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-cpu-x64.zip",
+     "size": 18581412,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-cuda-12.4-x64.zip",
+     "size": 250963261,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-cuda-13.3-x64.zip",
+     "size": 146890891,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-cuda-13.4-arm64.zip",
+     "size": 140481737,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-opencl-adreno-arm64.zip",
+     "size": 13076293,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-openvino-2026.3-x64.zip",
+     "size": 80406927,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-rocm-7.14-x64.zip",
+     "size": 196945992,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-sycl-x64.zip",
+     "size": 119838595,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10568-bin-win-vulkan-x64.zip",
+     "size": 34938116,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10568/llama-b10568-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10567",
+   "name": "b10567",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-21T18:59:08Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-cpu-arm64.zip",
+     "size": 12339680,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-cpu-x64.zip",
+     "size": 18581920,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-cuda-12.4-x64.zip",
+     "size": 250963028,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-cuda-13.3-x64.zip",
+     "size": 146890660,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-cuda-13.4-arm64.zip",
+     "size": 140481395,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-opencl-adreno-arm64.zip",
+     "size": 13075951,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-openvino-2026.3-x64.zip",
+     "size": 80381522,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-rocm-7.14-x64.zip",
+     "size": 196945757,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-sycl-x64.zip",
+     "size": 119838364,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10567-bin-win-vulkan-x64.zip",
+     "size": 34937862,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10567/llama-b10567-bin-win-vulkan-x64.zip"
+    }
+   ]
+  },
+  {
+   "tag_name": "b10566",
+   "name": "b10566",
+   "prerelease": true,
+   "draft": false,
+   "published_at": "2026-08-21T18:25:36Z",
+   "assets": [
+    {
+     "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+     "size": 391443627,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/cudart-llama-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
+     "size": 390970417,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/cudart-llama-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "cudart-llama-bin-win-cuda-13.4-arm64.zip",
+     "size": 153318797,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-cpu-arm64.zip",
+     "size": 12339646,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-cpu-arm64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-cpu-x64.zip",
+     "size": 18582008,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-cpu-x64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-cuda-12.4-x64.zip",
+     "size": 250963000,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-cuda-12.4-x64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-cuda-13.3-x64.zip",
+     "size": 146890631,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-cuda-13.3-x64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-cuda-13.4-arm64.zip",
+     "size": 140481499,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-cuda-13.4-arm64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-opencl-adreno-arm64.zip",
+     "size": 13076055,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-opencl-adreno-arm64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-openvino-2026.3-x64.zip",
+     "size": 80381446,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-openvino-2026.3-x64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-rocm-7.14-x64.zip",
+     "size": 196945718,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-rocm-7.14-x64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-sycl-x64.zip",
+     "size": 119838336,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-sycl-x64.zip"
+    },
+    {
+     "name": "llama-b10566-bin-win-vulkan-x64.zip",
+     "size": 34937857,
+     "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10566/llama-b10566-bin-win-vulkan-x64.zip"
+    }
+   ]
+  }
+ ]
+}
